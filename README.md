@@ -26,7 +26,7 @@ Most Kiro setups either dump 500+ lines of repetitive rules into every prompt (b
 
 ### 1. Clone this repository
 ```bash
-git clone https://github.com/<your-username>/kiro-pro.git ~/kiro-pro
+git clone https://github.com/SrLimbachiya/kiro-pro.git ~/kiro-pro
 ```
 
 ### 2. Install into any project
