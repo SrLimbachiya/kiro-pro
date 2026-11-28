@@ -1,0 +1,19 @@
+{
+  "name": "Security Dependency Audit",
+  "description": "Audits newly added or updated dependencies across JS, PHP, and Python manifests",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "package.json",
+      "composer.json",
+      "pyproject.toml",
+      "requirements.txt"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Dependency manifest changed. Briefly review new or updated packages:\n1. Confirm package legitimacy, maintenance status, and version pinning.\n2. Check for unnecessary bloat or duplicated capabilities.\n3. Recommend running the ecosystem audit (`npm audit`, `composer audit`, or `pip-audit`) if needed.\nKeep response to 3-5 concise bullets."
+  },
+  "enabled": true,
+  "version": "1"
+}

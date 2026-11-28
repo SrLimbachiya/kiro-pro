@@ -1,0 +1,19 @@
+{
+  "name": "Function & API Doc Sync (Optional)",
+  "description": "Disabled by default to save tokens. Enable to verify top-of-function docblocks and public API docs on save.",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "src/**/*",
+      "app/**/*",
+      "controllers/**/*",
+      "services/**/*"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Source file modified. Verify every new or modified function has a concise top docblock/comment explaining what it does and how things flow. Flag only missing/stale docs."
+  },
+  "enabled": false,
+  "version": "1"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Hook File Validation",
+  "description": "Validates .kiro.hook files are valid JSON with required Kiro fields",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      ".kiro/hooks/*.kiro.hook"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A .kiro.hook file was edited. Verify valid JSON syntax and required fields (`name`, `when.type`, `then.type`, `enabled`, `version`). Report PASS or exact fix needed."
+  },
+  "enabled": true,
+  "version": "1"
+}
