@@ -1,0 +1,22 @@
+{
+  "name": "Test Synchronization (Optional)",
+  "description": "Disabled by default to save tokens. Enable during strict TDD/test-sync sessions.",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "src/**/*.ts",
+      "src/**/*.tsx",
+      "src/**/*.py",
+      "**/*.php",
+      "!**/*.test.*",
+      "!**/*Test.php",
+      "!**/test_*.py"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Source file modified. Identify the corresponding test file and list any new/changed paths or edge cases missing test coverage. Keep it concise."
+  },
+  "enabled": false,
+  "version": "1"
+}

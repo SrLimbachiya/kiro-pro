@@ -1,0 +1,25 @@
+{
+  "name": "Living Architecture Sync",
+  "description": "Keeps ARCHITECTURE.md and spec design docs in sync when structural, schema, or API boundary files change",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "package.json",
+      "composer.json",
+      "pyproject.toml",
+      "go.mod",
+      "Cargo.toml",
+      "**/migrations/**",
+      "**/schema.*",
+      "**/routes/**",
+      "**/controllers/**",
+      "**/api/**"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Structural/boundary file changed. Check for documentation drift:\n1. Did this change alter API contracts, DB schema, dependencies, or module boundaries?\n2. If YES, update ARCHITECTURE.md (if present) or .kiro/specs/*/design.md concisely so docs stay in sync with code.\n3. If NO architectural impact, reply: NO_DRIFT."
+  },
+  "enabled": true,
+  "version": "1"
+}
